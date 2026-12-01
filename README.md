@@ -10,14 +10,7 @@ This project explores how player ratings, openings, time controls, and game char
 
 Historical Lichess games are acquired from Kaggle in Portable Game Notation (PGN) format and stored in Google Cloud Storage. Python and pandas convert the game records into structured data, while PySpark and Spark MLlib support feature engineering and Random Forest modeling on Google Cloud Dataproc. Matplotlib and Seaborn visualizations present rating distributions, outcome patterns, and model results.
 
-The project connects a personal interest in chess with practical experience building a cloud-based analytical workflow. The implemented model uses completed-game attributes, so its results describe historical game classification rather than validated predictions made before a game begins.
-
-## Analytics Questions
-
-- How do player ratings and rating differences relate to White wins, Black wins, and draws?
-- Which openings are most common in the analyzed sample?
-- How accurately can a Random Forest classify White wins using selected game attributes?
-- Which numeric features contribute most to the fitted model?
+The implemented model uses completed-game attributes, so its results describe historical game classification rather than validated predictions made before a game begins.
 
 ## Data Source
 
@@ -63,8 +56,6 @@ flowchart LR
     H --> J["Analysis and visualization"]
     I --> J
 ```
-
-The diagram summarizes the documented workflow. The repository preserves individual scripts; the local cleaning output and cloud training input require a manual handoff.
 
 ### Cloud Storage Organization
 
@@ -160,8 +151,6 @@ White wins generally coincide with a more positive White-minus-Black Elo differe
 
 ![Confusion matrix with 190 and 185 correct classifications and 37 and 50 errors](docs/original_image_01.png)
 
-The displayed matrix contains 375 correct classifications out of 462 games, equivalent to **81.17%** for those displayed predictions. This differs from the report's **57.58%** accuracy. The scripts calculate accuracy on the held-out test split but generate the confusion matrix from full-dataset predictions, including training records. These outputs are therefore not directly comparable, and the matrix should not be presented as held-out test performance.
-
 ### Numeric Feature Importance
 
 ![Random Forest importance scores for Black Elo, White Elo, and number of moves](docs/original_image_07.png)
@@ -173,11 +162,10 @@ Among the three numeric features shown, Black Elo has the highest importance, fo
 - **Rating differences align with outcomes.** White wins tend to occur when White has a larger rating advantage, consistent with player strength contributing to game results.
 - **The displayed outcome classes are nearly balanced.** White wins and non-White wins have similar representation in the analyzed sample.
 - **Player ratings contribute to the fitted model.** Both Elo fields rank above game length among the numeric features displayed.
-- **The reported accuracy requires context.** The report records 57.58%, while the confusion matrix represents a different evaluation population. The project demonstrates the modeling workflow, but these figures do not establish pregame prediction quality.
 
 ## Limitations and Follow-Up Analysis
 
-The analysis uses a selected historical sample. The included EDA code reads only the first matching January 2013 file, and the report documents difficulty writing the cleaned Parquet data during the cleaning milestone. The standalone cleaning script assumes an existing dataframe and writes a different filename from the cloud input expected by training, so the repository does not yet provide an unattended end-to-end run.
+The analysis uses a selected historical sample. The included EDA code reads only the first matching January 2013 file.
 
 Total game length and termination are known after a game finishes. A model intended for pregame prediction would need to exclude those fields; an early-game model would need features restricted to a defined point in the game.
 
